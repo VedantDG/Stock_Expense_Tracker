@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Expense Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #3498db;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .form-section {
+            padding: 40px;
+            background: #f8f9fa;
+        }
+
+        .stock-row {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            align-items: end;
+        }
+
+        .input-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        input {
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .submit-section {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .results-section {
+            padding: 40px;
+            background: white;
+        }
+
+        .results-title {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .results-title:after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background: #3498db;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .result {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #3498db;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #2c3e50;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+        }
+
+        .result:empty {
+            display: none;
+        }
+
+        .stock-label {
+            color: #2980b9;
+            font-weight: 600;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: #ecf0f1;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Stock Exchange Tracker</h1>
+            <p>Calculate and track your stock portfolio value</p>
+        </div>
+
+        <div class="form-section">
+            <div class="stock-row">
+                <div class="input-group">
+                    <label for="stock1">Number of Stocks (Stock 1)</label>
+                    <input type="number" id="stock1" placeholder="Enter quantity..." />
+                </div>
+                <div class="input-group">
+                    <label for="price1">Price per Stock (Stock 1)</label>
+                    <input type="number" id="price1" placeholder="Enter price..." />
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <div class="stock-row">
+                <div class="input-group">
+                    <label for="stock2">Number of Stocks (Stock 2)</label>
+                    <input type="number" id="stock2" placeholder="Enter quantity..." />
+                </div>
+                <div class="input-group">
+                    <label for="price2">Price per Stock (Stock 2)</label>
+                    <input type="number" id="price2" placeholder="Enter price..." />
+                </div>
+            </div>
+
+            <div class="submit-section">
+                <button onclick="calculate()">Calculate Portfolio</button>
+            </div>
+        </div>
+
+        <div class="results-section">
+            <h3 class="results-title">Portfolio Summary</h3>
+            <div class="result"></div>
+        </div>
+    </div>
+
+    <script>
+        function calculate() {
+            var stock1 = Number(document.getElementById("stock1").value);
+            var stock2 = Number(document.getElementById("stock2").value);
+            var price1 = Number(document.getElementById("price1").value);
+            var price2 = Number(document.getElementById("price2").value);
+
+            var total_units = stock1 + stock2;
+            var total_price = stock1 * price1 + stock2 * price2;
+
+            document.getElementsByClassName("result")[0].innerHTML = `
+                <div>
+                    <span class="stock-label">Value of Stock 1:</span> ${stock1 * price1}<br>
+                    <span class="stock-label">Value of Stock 2:</span> ${stock2 * price2}<br>
+                    <span class="stock-label">Total Number of Stocks:</span> ${total_units}<br>
+                    <span class="stock-label">Total Portfolio Value:</span> ${total_price}
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
